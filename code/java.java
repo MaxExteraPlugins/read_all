@@ -315,7 +315,7 @@ public class Main {
             if (menu == null) {
                 return;
             }
-            View existing = menu.findViewById(ITEM_ID);
+            View existing = menu.getItem(ITEM_ID);
             if (existing != null) {
                 return;
             }
@@ -325,7 +325,7 @@ public class Main {
             } catch (Throwable ignored) {
             }
             try {
-                menu.addView(item, menu.getChildCount() - 1);
+                menu.addView(item, Math.max(0, menu.getChildCount() - 1));
             } catch (Throwable ignored) {
             }
             try {
@@ -349,7 +349,7 @@ public class Main {
             if (menu == null) {
                 return;
             }
-            View v = menu.findViewById(ITEM_ID);
+            View v = menu.getItem(ITEM_ID);
             if (v != null) {
                 menu.removeView(v);
             }
@@ -365,7 +365,7 @@ public class Main {
                 return;
             }
             try {
-                MessagesStorage.getInstance(0).readAllDialogs(-1);
+                MessagesStorage.getInstance(org.telegram.messenger.UserConfig.selectedAccount).readAllDialogs(-1);
             } catch (Throwable t) {
                 log("fallback readAll error: " + t);
             }
@@ -435,7 +435,7 @@ public class Main {
         }
         if (root instanceof ActionBarMenu) {
             ActionBarMenu menu = (ActionBarMenu) root;
-            if (menu.findViewById(ITEM_ID) != null) {
+            if (menu.getItem(ITEM_ID) != null) {
                 return menu;
             }
             Object fragment = getMenuFragment(menu);
