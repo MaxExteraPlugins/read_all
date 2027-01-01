@@ -23,7 +23,18 @@ __id__ = "read_all"
 __name__ = "Read All"
 __description__ = "Добавляет кнопку «Прочитать всё»: по нажатию все сообщения помечаются как прочитанные."
 __author__ = "@itNotMax - @MaxExteraPlugins"
-__version__ = "1.10.8"
+__version__ = "1.10.10"
+
+def _tl_new_compat(*names):
+    for _n in names:
+        try:
+            _c = jclass(_n)
+            if _c is not None:
+                return _c()
+        except Exception:
+            pass
+    return None
+
 __icon__ = "MaxExteraPluginsStickers/0"
 __min_version__ = "13.1.1"
 __app_version__ = ">=12.1.1"
@@ -363,7 +374,7 @@ class AuthorChannelHelper:
             mc = MessagesController.getInstance(acc)
             if not mc:
                 return
-            req = TLRPC.TL_contacts_resolveUsername()
+            req = _tl_new_compat("org.telegram.tlgen.TLMethod_contacts_resolveUsername", "org.telegram.tgnet.TLRPC$TL_contacts_resolveUsername")
             req.username = clean_user
             helper_ref = self
             def _on_resolved(response, error):

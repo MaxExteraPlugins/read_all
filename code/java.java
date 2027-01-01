@@ -319,7 +319,22 @@ public class Main {
             if (existing != null) {
                 return;
             }
-            ActionBarMenuItem item = menu.addItem(ITEM_ID, R.drawable.msg_markread);
+            int iconRes = 0;
+            try {
+                android.content.Context ctx = menu.getContext();
+                if (ctx != null) {
+                    iconRes = ctx.getResources().getIdentifier("msg_markread", "drawable", ctx.getPackageName());
+                }
+            } catch (Throwable ignored) {
+            }
+            if (iconRes == 0) {
+                try {
+                    Class<?> rd = Class.forName("org.telegram.messenger.R$drawable");
+                    iconRes = rd.getField("msg_markread").getInt(null);
+                } catch (Throwable ignored) {
+                }
+            }
+            ActionBarMenuItem item = menu.addItem(ITEM_ID, iconRes);
             try {
                 menu.removeView(item);
             } catch (Throwable ignored) {
